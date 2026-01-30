@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Organic - Products</title>
+    
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+   
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #2c3e50;
+           
+            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('https://picsum.photos/seed/spices_bg_sand/1920/1080');
+            background-attachment: fixed;
+            background-size: cover;
+        }
+        h1, h2, .navbar-brand { font-family: 'Playfair Display', serif; }
+        
+        
+        .navbar { background-color: #ffffff; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .navbar-brand { color: #27ae60 !important; font-size: 1.8rem; }
+        .nav-link { font-weight: 500; color: #333 !important; margin: 0 15px; }
+        .nav-link.active { color: #27ae60 !important; border-bottom: 2px solid #27ae60; }
+
+        
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            overflow: hidden;
+            height: 100%; 
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-5px); }
+        
+        
+        .product-img-wrapper {
+            height: 220px; 
+            overflow: hidden;
+        }
+        .product-img { 
+            height: 100%; 
+            width: 100%; 
+            object-fit: cover; 
+        }
+
+        .card-body { 
+            padding: 20px; 
+            text-align: center; 
+            flex-grow: 1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .price-tag { font-size: 1.2rem; font-weight: bold; color: #27ae60; }
+        
+        .btn-buy {
+            background-color: #27ae60; 
+            color: white; 
+            border-radius: 20px; 
+            padding: 8px 20px;
+            border: none;
+            width: 100%;
+        }
+        .btn-buy:hover { background-color: #1e8449; color: white; }
+
+        
+        footer {
+            background-color: #1b4332;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        .footer-link {
+            color: #ccc;
+            text-decoration: none;
+        }
+        .footer-link:hover { color: white; }
+    </style>
+</head>
+<body>
+
+   
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="fas fa-leaf me-2"></i>STAR ORGANIC</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="products.html">Products</a></li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-success position-relative" href="#checkout-section">
+                            <i class="fas fa-shopping-cart"></i> Cart
+                            <span id="cart-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display:none;">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+   
+    <div class="bg-success text-white py-5 mt-5 text-center">
+        <div class="container">
+            <h1>Our Premium Collection</h1>
+            <p>Discover the finest organic spices, grains, and oils.</p>
+        </div>
+    </div>
+
+   
+    <div class="container my-5">
+        <div class="row g-4"> 
+            
+            
+            <div class="col-md-3 col-sm-6 col-6"> 
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/321p.jpg" class="product-img" alt="Red Chili">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Organic Red Chili</h5>
+                            <p class="text-muted small">Spicy & Aromatic</p>
+                            <div class="price-tag mb-3">$5.00</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/hide4.jpg" class="product-img" alt="Turmeric">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Golden Turmeric</h5>
+                            <p class="text-muted small">High Curcumin</p>
+                            <div class="price-tag mb-3">$4.50</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/vyde.jpg" class="product-img" alt="Cumin">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Cumin Seeds</h5>
+                            <p class="text-muted small">Earthy Flavor</p>
+                            <div class="price-tag mb-3">$3.99</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/2wa4.jpg" class="product-img" alt="Coriander">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Coriander Powder</h5>
+                            <p class="text-muted small">Freshly Ground</p>
+                            <div class="price-tag mb-3">$3.50</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/biy.jpg" class="product-img" alt="Rice">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Basmati Rice</h5>
+                            <p class="text-muted small">Long Grain Aged</p>
+                            <div class="price-tag mb-3">$12.00</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/5532.jpg" class="product-img" alt="Wheat">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Whole Wheat Flour</h5>
+                            <p class="text-muted small">Stone Ground</p>
+                            <div class="price-tag mb-3">$6.50</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/download65.jpg" class="product-img" alt="Lentils">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Red Lentils</h5>
+                            <p class="text-muted small">Rich in Protein</p>
+                            <div class="price-tag mb-3">$5.50</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+           
+            <div class="col-md-3 col-sm-6 col-6">
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="../New folder/oil9.jpg" class="product-img" alt="Oil">
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h5>Mustard Oil</h5>
+                            <p class="text-muted small">Cold Pressed</p>
+                            <div class="price-tag mb-3">$8.00</div>
+                        </div>
+                        <button class="btn-buy" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <section id="checkout-section" class="container mb-5">
+        <div class="card shadow p-4" style="max-width: 600px; margin: 0 auto; border: none; border-radius: 15px;">
+            <h3 class="text-center mb-4">Complete Your Order</h3>
+            <form onsubmit="placeOrder(event)">
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-control" required placeholder="Enter your name">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Address</label>
+                    <textarea class="form-control" required placeholder="Enter your full address"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-responsive" class="form-control" required placeholder="Enter phone number">
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-success btn-lg">Place Order</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+   
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Star Organic</h4>
+                    <p class="small">Fresh, Natural, and Organic Groceries delivered globally. Established in 1988.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Quick Links</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="products.html" class="footer-link">Products</a></li>
+                        <li><a href="#checkout-section" class="footer-link">My Cart</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h4>Contact Info</h4>
+                    <p class="small"><i class="fas fa-map-marker-alt me-2"></i> 123 Organic Lane, Green City</p>
+                    <p class="small"><i class="fas fa-phone me-2"></i> +1 234 567 8900</p>
+                    <p class="small"><i class="fas fa-envelope me-2"></i> info@starorganic.com</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <div class="text-center small">
+                &copy; 2023 Star Organic. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap/5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    
+    <script>
+        let cartCount = 0;
+
+        function addToCart() {
+            cartCount++;
+            updateCartUI();
+            
+           
+            const toastEl = document.getElementById('liveToast');
+            const toast = new bootstrap.Toast(toastEl);
+            toast.show();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            badge.innerText = cartCount;
+            if(cartCount > 0) {
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function placeOrder(e) {
+            e.preventDefault(); 
+            
+           
+            cartCount = 0;
+            document.getElementById('cart-badge').style.display = 'none';
+            document.querySelector('form').reset();
+
+           
+            const alertBox = document.createElement('div');
+            alertBox.className = 'alert alert-success text-center position-fixed top-50 start-50 translate-middle shadow';
+            alertBox.style.zIndex = '9999';
+            alertBox.style.width = '80%';
+            alertBox.style.maxWidth = '400px';
+            alertBox.innerHTML = '<h4><i class="fas fa-check-circle"></i> Order Placed!</h4><p>Thank you for shopping with Star Organic. We will contact you shortly.</p>';
+            
+            document.body.appendChild(alertBox);
+
+            
+            setTimeout(() => {
+                alertBox.remove();
+            }, 3000);
+        }
+    </script>
+
+    
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <i class="fas fa-shopping-bag me-2"></i> Item added to cart!
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
